@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tennis Prep">
+<title>Tennis Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#00C853;--gd:#007A33;--gg:rgba(0,200,83,.25);--bg:#0A0A0A;--s1:#141414;--s2:#1E1E1E;--s3:#282828;--tx:#F5F5F5;--mu:#888;--ac:#FFD600;--re:#FF4444;--bl:#40C4FF;--sb:env(safe-area-inset-bottom,0px);--th:calc(64px + var(--sb))}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--tx);height:100dvh;overflow:hidden;position:fixed;width:100%}
+/* TABS */
+#tabs{position:fixed;bottom:0;left:0;right:0;height:var(--th);background:rgba(14,14,14,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid #222;display:flex;z-index:100;padding-bottom:var(--sb)}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:none;color:var(--mu);font-family:"DM Sans",sans-serif;font-size:9px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;padding:10px 4px;transition:color .2s}
+.tb.on{color:var(--g)}.tb svg{width:22px;height:22px}
+/* SCREENS */
+.scr{position:absolute;inset:0;bottom:var(--th);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding-bottom:16px}
+.scr.on{display:block}
+.sh{padding:20px 20px 14px;position:sticky;top:0;z-index:10;background:rgba(10,10,10,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #1a1a1a}
+.st{font-family:"Bebas Neue",sans-serif;font-size:32px;letter-spacing:2px;line-height:1}
+.ss{font-size:12px;color:var(--mu);margin-top:3px}
+/* BUTTONS */
+.btn-p{background:var(--g);color:#000;border:none;border-radius:50px;padding:13px 28px;font-family:"DM Sans",sans-serif;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 20px var(--gg)}
+.btn-s{background:var(--s3);color:var(--tx);border:none;border-radius:50px;padding:13px 20px;font-family:"DM Sans",sans-serif;font-weight:500;font-size:14px;cursor:pointer}
+/* GOLPES */
+.sc{background:var(--s1);border-radius:14px;border:1px solid #222;margin:0 16px 10px;overflow:hidden}
+.sh2{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.si{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.sn{font-family:"Bebas Neue",sans-serif;font-size:20px;letter-spacing:1px;line-height:1}
+.stg{font-size:11px;color:var(--mu);margin-top:2px}
+.cv{color:var(--mu);transition:transform .3s;margin-left:auto;flex-shrink:0}
+.cv.op{transform:rotate(180deg)}
+.bd{border-top:1px solid #1e1e1e;display:none}
+.bd.op{display:block}
+.bdc{padding:14px 16px}
+.vw{position:relative;width:100%;padding-bottom:56.25%;background:#000;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.vw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);text-decoration:none}
+.vc{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.vl{position:absolute;bottom:8px;left:10px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:10px;align-items:flex-start}
+.snum{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+.stxt{font-size:13px;line-height:1.55;color:#ccc}
+.sk{color:var(--tx);font-weight:600}
+.tip{margin-top:12px;background:var(--s2);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;color:#bbb;line-height:1.5}
+/* AQUECIMENTO */
+.wh{background:linear-gradient(135deg,#007A33,#004d20);border-radius:14px;padding:18px;margin:0 16px 12px;position:relative;overflow:hidden}
+.wh::after{content:"\1F3BE";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:52px;opacity:.25}
+.wh h2{font-family:"Bebas Neue",sans-serif;font-size:24px;letter-spacing:1.5px}
+.wh p{font-size:12px;color:rgba(255,255,255,.7);margin-top:4px}
+.tb2{background:var(--s1);border-radius:14px;margin:0 16px 12px;padding:18px 16px;border:1px solid #222;text-align:center}
+.tl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mu)}
+.td{font-family:"Bebas Neue",sans-serif;font-size:64px;letter-spacing:4px;color:var(--g);line-height:1;text-shadow:0 0 30px var(--gg);margin:4px 0}
+.te{font-size:14px;font-weight:500}
+.tn{font-size:11px;color:var(--mu);margin-top:3px;min-height:16px}
+.tc{display:flex;gap:10px;margin-top:14px;justify-content:center}
+.pt{background:var(--s3);border-radius:100px;height:4px;margin:0 16px 12px;overflow:hidden}
+.pf{height:100%;background:var(--g);border-radius:100px;transition:width .6s;box-shadow:0 0 10px var(--gg)}
+.wi{display:flex;align-items:center;gap:12px;margin:0 16px 8px;background:var(--s1);border-radius:12px;padding:12px 14px;border:1.5px solid #1e1e1e;transition:border-color .3s}
+.wi.cur{border-color:var(--g);background:rgba(0,200,83,.06)}.wi.dn{opacity:.4}
+.wii{width:38px;height:38px;border-radius:9px;background:#ffffff0d;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.win{font-weight:600;font-size:13px}.wit{font-size:11px;color:var(--mu);margin-top:1px}
+.wb{font-family:"Bebas Neue",sans-serif;font-size:15px;color:var(--mu);margin-left:auto}
+.wi.cur .wb{color:var(--g)}
+/* TREINO */
+.ps{display:flex;gap:8px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none;margin-bottom:12px}
+.ps::-webkit-scrollbar{display:none}
+.pp{flex-shrink:0;background:var(--s1);border:1.5px solid #2a2a2a;border-radius:50px;padding:7px 15px;font-size:12px;font-weight:600;color:var(--mu);cursor:pointer;white-space:nowrap}
+.pp.on{background:var(--g);border-color:var(--g);color:#000}
+.ph{border-radius:14px;padding:18px;margin:0 16px 12px;position:relative;overflow:hidden}
+.pw{font-size:10px;text-transform:uppercase;letter-spacing:2px;opacity:.65;margin-bottom:4px}
+.pt2{font-family:"Bebas Neue",sans-serif;font-size:27px;letter-spacing:1.5px;line-height:1.1}
+.pg{font-size:12px;opacity:.75;margin-top:6px;line-height:1.55}
+.pn{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:"Bebas Neue",sans-serif;font-size:76px;opacity:.1;line-height:1;pointer-events:none}
+.ec{background:var(--s1);border-radius:14px;padding:15px;margin:0 16px 10px;border:1px solid #222}
+.eh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.en{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:16px;flex-shrink:0}
+.et{font-weight:700;font-size:14px}.esb{font-size:11px;color:var(--mu);margin-top:1px}
+.er{display:flex;flex-direction:column;gap:7px}
+.erow{display:flex;gap:9px;align-items:flex-start}
+.ed{width:5px;height:5px;border-radius:50%;background:var(--mu);margin-top:7px;flex-shrink:0}
+.etx{font-size:13px;color:#ccc;line-height:1.5}
+.cb{background:var(--s2);border-radius:10px;padding:12px 14px;margin-top:10px;display:flex;align-items:center;gap:10px}
+.cl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mu)}
+.ct{font-family:"Bebas Neue",sans-serif;font-size:20px;letter-spacing:1.5px;line-height:1.1}
+.pb2{background:rgba(255,68,68,.08);border:1px solid rgba(255,68,68,.25);border-radius:10px;padding:10px 12px;margin-top:9px}
+.pl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--re);margin-bottom:5px}
+.pi{display:flex;flex-wrap:wrap;gap:5px}
+.pt3{background:rgba(255,68,68,.12);border-radius:5px;padding:3px 9px;font-size:12px;color:#ff8888;text-decoration:line-through;text-decoration-color:rgba(255,68,68,.5)}
+.ej{background:linear-gradient(135deg,#0d1f0d,#0a2a0a);border:1px solid #1a4d1a;border-radius:12px;padding:14px;margin:0 16px 10px}
+.ejl{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--g);margin-bottom:8px}
+.ejr{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.ejr:last-child{margin-bottom:0}
+.ejs{font-size:11px;color:#aaa;min-width:85px;flex-shrink:0}
+.ejc{font-family:"Bebas Neue",sans-serif;font-size:16px;color:var(--g);letter-spacing:1px}
+.hc{background:linear-gradient(135deg,#1a1025,#0f0a1e);border:1px solid #2d1f4a;border-radius:14px;padding:15px;margin:0 16px 10px}
+.hl{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#b39ddb;margin-bottom:10px}
+.hex{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #2d1f4a}
+.hex:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.ht{background:rgba(179,157,219,.15);border-radius:7px;padding:5px 9px;font-family:"Bebas Neue",sans-serif;font-size:16px;color:#b39ddb;min-width:50px;text-align:center;flex-shrink:0}
+.hti{font-weight:600;font-size:13px;margin-bottom:2px}
+.hd{font-size:12px;color:#aaa;line-height:1.55}
+.prb{background:var(--s1);border-radius:14px;padding:15px;margin:0 16px 10px;border:1px solid #222}
+.prl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mu);margin-bottom:12px}
+.prr{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.prr:last-child{margin-bottom:0}
+.prs{width:26px;height:26px;border-radius:50%;background:var(--s3);border:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.prt{font-size:12px;color:#ccc;line-height:1.4}
+.ss-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,#00C853,#007A33);color:#000;border:none;border-radius:14px;padding:16px;font-family:"DM Sans",sans-serif;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 24px rgba(0,200,83,.3)}
+.ss-hint{text-align:center;font-size:11px;color:#555;margin-top:8px}
+/* RALLY */
+.rp{background:var(--s1);border-radius:14px;padding:15px;margin:0 16px 10px;border:1px solid #222}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rb{border-radius:12px;padding:14px 10px;text-align:center;border:none;cursor:pointer}
+.rw{font-family:"Bebas Neue",sans-serif;font-size:18px;letter-spacing:1px;display:block}
+.rd{font-size:10px;margin-top:1px;opacity:.7}
+.fo{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:999;pointer-events:none;background:rgba(0,0,0,.8);opacity:0;transition:opacity .15s}
+.fo.show{opacity:1}
+.ft{font-family:"Bebas Neue",sans-serif;font-size:64px;letter-spacing:4px;text-align:center}
+/* RESET */
+.slb{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mu);margin-bottom:10px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb{background:var(--s2);border:1.5px solid transparent;border-radius:12px;padding:12px;text-align:center;cursor:pointer;transition:all .2s}
+.mb.on{border-color:var(--g);background:rgba(0,200,83,.08)}
+.me{font-size:24px}.mn{font-size:11px;font-weight:500;margin-top:3px;color:#ccc}
+.brc{background:linear-gradient(135deg,#0d1b2a,#0a2040);border-radius:14px;padding:20px 16px;margin:0 16px 12px;text-align:center;border:1px solid #1a3a5c}
+.brt{font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:1.5px;color:var(--bl)}
+.brs{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px}
+.brc2{width:110px;height:110px;border-radius:50%;border:2px solid var(--bl);margin:14px auto;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:24px;letter-spacing:1px;color:var(--bl);box-shadow:0 0 30px rgba(64,196,255,.2);transition:transform 1s ease-in-out,box-shadow 1s ease-in-out}
+.brc2.inh{transform:scale(1.3);box-shadow:0 0 50px rgba(64,196,255,.45)}
+.brc2.exh{transform:scale(1)}
+.bri{font-size:14px;font-weight:500;margin-top:12px;min-height:20px}
+.tipc{display:flex;gap:10px;align-items:flex-start;background:var(--s1);border-radius:12px;padding:14px;margin:0 16px 8px;border:1px solid #222}
+.tic{font-size:22px;flex-shrink:0}
+.tit{font-weight:600;font-size:13px;margin-bottom:3px}
+.tid{font-size:12px;color:#aaa;line-height:1.55}
+/* TIMER OVERLAY */
+#tov{position:fixed;inset:0;background:#080808;z-index:200;display:none;flex-direction:column;font-family:"DM Sans",sans-serif;color:var(--tx)}
+#tov.show{display:flex}
+.tvh{display:flex;align-items:center;padding:52px 20px 12px;gap:12px}
+.tvb{background:#1e1e1e;border:none;width:36px;height:36px;border-radius:50%;color:#888;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tvti{font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:2px;flex:1}
+.tvsu{font-size:11px;color:#666;margin-top:1px}
+.tvr{background:#1e1e1e;border:1px solid #2a2a2a;border-radius:20px;padding:6px 12px;color:#aaa;font-size:11px;font-family:"DM Sans",sans-serif;cursor:pointer;letter-spacing:.5px;margin-right:6px;white-space:nowrap;border-width:0}
+.tvdots{display:flex;gap:5px;padding:0 20px 16px}
+.tvdot{height:4px;border-radius:2px;flex:1;transition:background .3s}
+.tvbody{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 24px;overflow:hidden}
+/* ready/running */
+.tvexi{width:100%;background:#141414;border-radius:16px;border:1px solid #1e1e1e;padding:16px;margin-bottom:20px;display:flex;gap:14px;align-items:center}
+.tvexic{width:52px;height:52px;border-radius:12px;background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.tvexn{font-weight:700;font-size:15px}
+.tvexs{font-size:11px;color:#666;margin-top:2px}
+.rw2{position:relative;width:180px;height:180px;margin-bottom:16px}
+.rw2 svg{transform:rotate(-90deg)}
+.rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rtm{font-family:"Bebas Neue",sans-serif;font-size:52px;letter-spacing:2px;line-height:1;transition:color .5s}
+.rts{font-size:11px;color:#555;margin-top:2px;text-transform:uppercase;letter-spacing:1px}
+.tvcue{background:#141414;border-radius:12px;padding:12px 20px;margin-bottom:20px;text-align:center;width:100%;border:1px solid #1e1e1e}
+.tvcuel{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#555;margin-bottom:4px}
+.tvcuet{font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:2px;color:var(--g)}
+.tvctl{display:flex;gap:12px;width:100%}
+.tvstart{flex:1;background:var(--g);color:#000;border:none;border-radius:50px;padding:16px;font-family:"DM Sans",sans-serif;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 4px 28px rgba(0,200,83,.4)}
+.tvpause{flex:1;background:#1e1e1e;color:var(--tx);border:none;border-radius:50px;padding:16px;font-family:"DM Sans",sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.tvresume{flex:1;background:var(--g);color:#000;border:none;border-radius:50px;padding:16px;font-family:"DM Sans",sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.tvrst{width:52px;height:52px;background:#1e1e1e;border:none;border-radius:50%;color:#888;font-size:18px;cursor:pointer;flex-shrink:0}
+.tvnxt{margin-top:16px;width:100%;display:flex;align-items:center;gap:10px;background:#0e0e0e;border-radius:10px;padding:10px 14px;border:1px solid #1a1a1a}
+.tvnl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#444;flex-shrink:0}
+.tvnn{font-size:12px;color:#555;flex:1}
+.tvnt{font-size:11px;color:#444;flex-shrink:0}
+/* done */
+.tvdone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;text-align:center}
+.tvdc{font-size:52px;margin-bottom:6px}
+.tvdt{font-family:"Bebas Neue",sans-serif;font-size:26px;letter-spacing:2px;color:var(--g)}
+.tvdn{font-size:13px;color:#666;margin-top:3px;margin-bottom:20px}
+.cdrw{position:relative;width:160px;height:160px;margin-bottom:16px}
+.cdrw svg{transform:rotate(-90deg)}
+.cdnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cdbig{font-family:"Bebas Neue",sans-serif;font-size:58px;color:var(--ac);line-height:1}
+.cdsub{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px}
+.nxc{width:100%;background:#141414;border-radius:16px;border:1px solid #222;padding:16px;margin-bottom:14px;text-align:left}
+.nxcl{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#555;margin-bottom:10px}
+.nxcr{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.nxci{width:46px;height:46px;border-radius:10px;background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.nxcn{font-weight:700;font-size:15px}
+.nxcs{font-size:11px;color:#555;margin-top:2px}
+.nxcue{background:#1e1e1e;border-radius:9px;padding:9px 13px;display:flex;gap:9px;align-items:center}
+.nxcuel{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#555}
+.nxcuet{font-family:"Bebas Neue",sans-serif;font-size:17px;letter-spacing:1.5px;color:var(--g)}
+.skbtn{width:100%;background:#1e1e1e;color:#aaa;border:1px solid #2a2a2a;border-radius:50px;padding:13px;font-family:"DM Sans",sans-serif;font-weight:500;font-size:14px;cursor:pointer}
+/* finished */
+.tvfin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- GOLPES -->
+<div class="scr on" id="s-golpes">
+  <div class="sh"><div class="st">GOLPES</div><div class="ss">Técnica passo a passo • Toque para expandir</div></div>
+  <div id="shots-list"></div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- AQUECIMENTO -->
+<div class="scr" id="s-warm">
+  <div class="sh"><div class="st">AQUECIMENTO</div><div class="ss">Rotina completa antes do jogo</div></div>
+  <div class="wh"><h2>PRÉ-JOGO</h2><p>15 minutos de ativação física e mental</p></div>
+  <div class="tb2">
+    <div class="tl" id="wlbl">PRÓXIMO EXERCÍCIO</div>
+    <div class="td" id="wdisp">00:00</div>
+    <div class="te" id="wex">Pronto para começar?</div>
+    <div class="tn" id="wnxt"></div>
+    <div class="tc">
+      <button class="btn-p" id="wbtn" onclick="wStart()">▶ Iniciar</button>
+      <button class="btn-s" id="wrst" style="display:none" onclick="wReset()">↺ Reset</button>
+    </div>
+  </div>
+  <div class="pt"><div class="pf" id="wprog" style="width:0%"></div></div>
+  <div id="warm-list"></div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- TREINO -->
+<div class="scr" id="s-treino">
+  <div class="sh"><div class="st">TREINO</div><div class="ss">Automatização motora • Spinfire • 8 semanas</div></div>
+  <div class="ps" id="phase-sel"></div>
+  <div id="phase-start"></div>
+  <div id="phase-content"></div>
+</div>
+
+<!-- RESET -->
+<div class="scr" id="s-reset">
+  <div class="sh"><div class="st">RESET MENTAL</div><div class="ss">Quando os golpes saem errado</div></div>
+  <div style="background:var(--s1);border-radius:14px;border:1px solid #222;margin:0 16px 12px;padding:16px">
+    <div class="slb">Como você está no momento?</div>
+    <div class="mg" id="mood-grid"></div>
+  </div>
+  <div class="brc">
+    <div class="brt">RESPIRAÇÃO 4-6</div>
+    <div class="brs">Ativa o sistema parassimpático</div>
+    <div class="brc2" id="brc"><span id="brcnt">—</span></div>
+    <div class="bri" id="brins">Toque para iniciar</div>
+    <button class="btn-p" id="brbtn" onclick="brToggle()" style="margin-top:14px">Iniciar respiração</button>
+  </div>
+  <div style="margin:0 16px 10px"><div class="slb">FERRAMENTAS MENTAIS</div></div>
+  <div id="tips-list"></div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- TABS -->
+<div id="tabs">
+  <button class="tb on" onclick="goTab('golpes',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+    Golpes
+  </button>
+  <button class="tb" onclick="goTab('warm',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Aquec.
+  </button>
+  <button class="tb" onclick="goTab('treino',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+    Treino
+  </button>
+  <button class="tb" onclick="goTab('reset',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2l-3 3 3 3"/><path d="M21 12A9 9 0 0 0 6 5.3L3 8"/><path d="M6 22l3-3-3-3"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/></svg>
+    Reset
+  </button>
+</div>
+
+<!-- TIMER OVERLAY -->
+<div id="tov">
+  <div class="tvh">
+    <button class="tvb" onclick="timerClose()">✕</button>
+    <div style="flex:1"><div class="tvti" id="tvtitle">TREINO</div><div class="tvsu" id="tvsub">1 de 5</div></div>
+    <button class="tvb" onclick="timerRestart()" style="font-size:14px">↺</button>
+  </div>
+  <div class="tvdots" id="tvdots"></div>
+  <div class="tvbody" id="tvbody"></div>
+</div>
+
+<!-- FLASH -->
+<div class="fo" id="fo"><div class="ft" id="ft"></div></div>
+
+<script>
+// ═══════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════
+const SHOTS=[
+  {name:"FOREHAND",tag:"Golpe de direita",icon:"🎾",color:"#00C853",vid:"aZj7DIEftPg",vlbl:"Top Tennis Training",
+   steps:[{k:"Preparação",t:"Gire os quadris e ombros assim que perceber a bola. Cotovelo não-dominante aponta para a rede."},{k:"Pega",t:"Semi-western ou western — base dos nós dos dedos na 4ª ou 5ª bisel."},{k:"Backswing",t:"Raquete sobe com cotovelo dobrado. Laço alto facilita topspin."},{k:"Drop & Aceleração",t:"Deixe a cabeça da raquete cair abaixo da bola antes de acelerar. Aqui nasce o topspin."},{k:"Contato",t:"Bola na frente do corpo, braço estendido mas não rígido. Varredura de baixo para cima."},{k:"Follow-through",t:"Termine com a raquete sobre o ombro oposto. Pulso vira — windshield wiper."}],
+   tip:"💡 Erro mais comum: contato atrás do corpo. Sinta a bola na 1h à sua frente."},
+  {name:"BACKHAND",tag:"Golpe de esquerda • Duas mãos",icon:"🏃",color:"#FF6D00",vid:"PBguk3yRPgI",vlbl:"Top Tennis Training",
+   steps:[{k:"Postura",t:"Pés mais largos que o quadril. Corpo de lado para a rede com giro antecipado dos quadris."},{k:"Pega",t:"Mão dominante: continental. Não-dominante: semi-western. É ela que puxa o golpe."},{k:"Backswing",t:"Raquete recua com AMBAS as mãos. Cotovelo da mão de baixo próximo ao corpo."},{k:"Rotação",t:"Transfira o peso do pé de trás para o de frente enquanto os quadris abrem."},{k:"Contato",t:"Na frente do corpo, na altura do quadril. Mão de cima puxa com força no impacto."},{k:"Follow-through",t:"Braços sobem e terminam acima do ombro dominante."}],
+   tip:"💡 Bola longa? Mão de cima está puxando cedo demais. Sinta o contato primeiro."},
+  {name:"SAQUE",tag:"Serviço",icon:"⚡",color:"#FFD600",vid:"IiRGdagtOKE",vlbl:"Tennis Technique",
+   steps:[{k:"Posição inicial",t:"Pé de trás em 45° com a linha de fundo. Peso no pé de trás."},{k:"Lançamento",t:"Braço de lançamento sobe RETO. Bola sai dos dedos no topo do arco, 1-2 palmos à frente."},{k:"Troféu",t:"Raquete atrás da cabeça, cotovelo alto, joelhos dobrados."},{k:"Explosão",t:"Endireite os joelhos com potência. Energia sobe pelo tronco até o braço."},{k:"Pronação",t:"O braço GIRA no contato — como bater palma para baixo. Gera velocidade e spin."},{k:"Follow-through",t:"Raquete termina do lado esquerdo do corpo. Pé de trás cruza para dentro."}],
+   tip:"💡 Saque sem força? O problema é o lançamento. Grave e analise."},
+  {name:"VOLEI",tag:"Na rede",icon:"🥊",color:"#40C4FF",vid:"_CbuoqEqtbc",vlbl:"Top Tennis Training",
+   steps:[{k:"Postura",t:"Joelhos levemente dobrados, raquete na frente na altura do peito."},{k:"Pega continental",t:"Permite forehand e backhand sem trocar a pega."},{k:"Sem backswing",t:"O maior erro: usar backswing. BLOQUEIE a bola com movimento compacto."},{k:"Movimento para frente",t:"A raquete vai em direção à bola, encontre-a na frente."},{k:"Face aberta",t:"Para bolas baixas, abra levemente a face. Use o ângulo, não a força."},{k:"Reposicionamento",t:"Depois do volei, volte imediatamente para a posição de alerta."}],
+   tip:"💡 Menos é mais. Congele o pulso e use o ombro."},
+  {name:"SMASH",tag:"Overhead",icon:"💥",color:"#FF4444",vid:"z6OU4nl92cw",vlbl:"Top Tennis Training",
+   steps:[{k:"Leitura rápida",t:"Assim que ver o lob subir, gire de lado imediatamente."},{k:"Pega continental",t:"Mesma pega do saque. Não use a pega do forehand."},{k:"Posicionamento",t:"Movimente-se para ficar ATRÁS da bola. Melhor recuar que avançar."},{k:"Mão livre aponta",t:"Aponte para a bola com a mão livre. Equilíbrio e timing."},{k:"Contato alto",t:"Bata no ponto mais alto com o braço totalmente estendido."},{k:"Finalização",t:"Mesma pronação do saque. Raquete termina no lado esquerdo."}],
+   tip:"💡 Erra o smash por estar perto demais da rede. Recue mais."},
+  {name:"SLICE",tag:"Backspin",icon:"🌀",color:"#E040FB",vid:"CoYVH75bviE",vlbl:"Top Tennis Training",
+   steps:[{k:"Pega continental",t:"Fundamental para o slice de forehand e backhand."},{k:"Backswing alto",t:"Raquete começa ACIMA da bola. Trajetória de cima para baixo."},{k:"Ângulo da face",t:"Face levemente aberta. Mais aberta = mais backspin."},{k:"Corte suave",t:"Deslize a raquete pela parte inferior da bola. Som: 'pssshh'."},{k:"Follow-through curto",t:"Termina na altura do quadril, à frente do corpo."},{k:"Uso estratégico",t:"Bolas baixas, aproximação à rede, variação de ritmo."}],
+   tip:"💡 Slice longo? Escovar de cima para baixo com suavidade, não bater."},
+];
+
+const WARM_EX=[
+  {name:"Corrida leve no lugar",time:60,icon:"🏃",badge:"1min"},
+  {name:"Rotação de ombros",time:30,icon:"🔄",badge:"30s"},
+  {name:"Agachamento dinâmico",time:45,icon:"⬇️",badge:"45s"},
+  {name:"Sombra de forehand",time:60,icon:"🎾",badge:"1min"},
+  {name:"Sombra de backhand",time:60,icon:"🎾",badge:"1min"},
+  {name:"Sombra de saque",time:60,icon:"⚡",badge:"1min"},
+  {name:"Saltos laterais",time:45,icon:"↔️",badge:"45s"},
+  {name:"Respiração de ativação",time:30,icon:"🧘",badge:"30s"},
+  {name:"Visualização do jogo",time:60,icon:"🧠",badge:"1min"},
+];
+
+const PHASES=[
+  {label:"Fase 1",weeks:"Semanas 1-2",bg:"linear-gradient(135deg,#003d1a,#001a0a)",num:"1",goal:"Criar associação entre intenção e trajetória.",
+   ex:[{n:"Três Alturas — 1m",c:"ARCO",i:"🎾",t:60,s:"10 bolas"},{n:"Três Alturas — 50cm",c:"ARCO",i:"🎾",t:60,s:"10 bolas"},{n:"Três Alturas — 20cm",c:"ATRAVESSA",i:"🎾",t:60,s:"10 bolas"},{n:"Rally Cruzado",c:"MÃO NA BOLA",i:"🎯",t:120,s:"30 bolas"},{n:"Pausa",c:"RESPIRA",i:"🧘",t:30,s:"descanso"}],
+   html:`<div class="ec"><div class="eh"><div class="en" style="background:rgba(0,200,83,.15);color:#00C853">E1</div><div><div class="et">Três Alturas</div><div class="esb">Spinfire • 30 bolas</div></div></div><div class="er"><div class="erow"><div class="ed"></div><div class="etx"><b>10 bolas</b> — 1m acima da rede</div></div><div class="erow"><div class="ed"></div><div class="etx"><b>10 bolas</b> — 50cm acima da rede</div></div><div class="erow"><div class="ed"></div><div class="etx"><b>10 bolas</b> — 20cm acima da rede</div></div></div><div class="pb2"><div class="pl">🚫 Proibido pensar em</div><div class="pi"><span class="pt3">quadril</span><span class="pt3">punho</span><span class="pt3">racket drop</span></div></div><div class="cb"><span style="font-size:18px">🧠</span><div><div class="cl">Só pense nisso</div><div class="ct">ARCO / ATRAVESSA</div></div></div></div><div class="ec"><div class="eh"><div class="en" style="background:rgba(0,200,83,.15);color:#00C853">E2</div><div><div class="et">Rally Cruzado</div><div class="esb">30 bolas seguidas</div></div></div><div class="er"><div class="erow"><div class="ed"></div><div class="etx">Meta: entre linha de saque e o fundo</div></div></div><div class="cb"><span style="font-size:18px">🎯</span><div><div class="cl">Cue</div><div class="ct">JOGA A MÃO NA BOLA</div></div></div></div><div class="ej"><div class="ejl">⚡ EM JOGO</div><div class="ejr"><div class="ejs">Quando errar</div><div class="ejc">NÃO ANALISE</div></div></div>`},
+  {label:"Fase 2",weeks:"Semanas 3-4",bg:"linear-gradient(135deg,#1a3d00,#0a1a00)",num:"2",goal:"Levar os cues para o deslocamento lateral.",
+   ex:[{n:"Bola Aberta",c:"ORGANIZA E JOGA A MÃO",i:"🏃",t:90,s:"20 bolas"},{n:"Alt. ARCO",c:"ARCO",i:"🎾",t:45,s:"3 bolas"},{n:"Alt. ATRAVESSA",c:"ATRAVESSA",i:"⚡",t:45,s:"3 bolas"},{n:"Alt. ARCO",c:"ARCO",i:"🎾",t:45,s:"3 bolas"},{n:"Alt. ATRAVESSA",c:"ATRAVESSA",i:"⚡",t:45,s:"3 bolas"},{n:"Pausa",c:"CHEGA PRIMEIRO",i:"🧘",t:30,s:"descanso"}],
+   html:`<div class="ec"><div class="eh"><div class="en" style="background:rgba(100,200,0,.15);color:#8bc34a">E1</div><div><div class="et">Bola Aberta</div><div class="esb">Forehand cruzado aberto</div></div></div><div class="er"><div class="erow"><div class="ed"></div><div class="etx">Meta: <b>chegar equilibrado</b> antes do contato</div></div></div><div class="cb"><span style="font-size:18px">🏃</span><div><div class="cl">Cue</div><div class="ct">ORGANIZA E JOGA A MÃO</div></div></div></div><div class="ec"><div class="eh"><div class="en" style="background:rgba(100,200,0,.15);color:#8bc34a">E2</div><div><div class="et">Alternância de Trajetória</div><div class="esb">Blocos de 3</div></div></div><div class="er"><div class="erow"><div class="ed"></div><div class="etx"><b>3 bolas: arco</b> → <b>3 bolas: atravessa</b></div></div></div></div><div class="ej"><div class="ejl">⚡ EM JOGO</div><div class="ejr"><div class="ejs">Ao correr</div><div class="ejc">CHEGA PRIMEIRO</div></div><div class="ejr"><div class="ejs">Ao bater</div><div class="ejc">MÃO NA BOLA</div></div></div>`},
+  {label:"Fase 3",weeks:"Semanas 5-6",bg:"linear-gradient(135deg,#3d2800,#1a1000)",num:"3",goal:"Automatizar a decisão antes do contato.",
+   ex:[{n:"Decisão: Segurança",c:"ARCO ALTO — MARGEM",i:"🛡️",t:60,s:"15 bolas"},{n:"Decisão: Neutra",c:"PESADA — PROFUNDA",i:"⚖️",t:60,s:"15 bolas"},{n:"Decisão: Agressiva",c:"ATRAVESSA — FLAT",i:"⚡",t:60,s:"15 bolas"},{n:"Rally Condicionado",c:"3 ALTAS → 1 AGRESSIVA",i:"🎯",t:120,s:"padrão fixo"},{n:"Pausa",c:"DECIDIR ANTES",i:"🧘",t:30,s:"descanso"}],
+   html:`<div class="ec"><div class="eh"><div class="en" style="background:rgba(255,214,0,.15);color:#FFD600">E1</div><div><div class="et">Aleatório com Decisão Prévia</div><div class="esb">Antes da bola sair, você decide</div></div></div><div class="er"><div class="erow"><div class="ed" style="background:#40C4FF"></div><div class="etx">🛡️ Segurança — arco alto</div></div><div class="erow"><div class="ed" style="background:#FFD600"></div><div class="etx">⚖️ Neutra — pesada</div></div><div class="erow"><div class="ed" style="background:#FF4444"></div><div class="etx">⚡ Agressiva — atravessa</div></div></div></div><div class="ec"><div class="eh"><div class="en" style="background:rgba(255,214,0,.15);color:#FFD600">E2</div><div><div class="et">Rally Condicionado</div><div class="esb">3 altas → 1 agressiva</div></div></div></div>`},
+  {label:"Fase 4",weeks:"Semanas 7-8",bg:"linear-gradient(135deg,#3d0000,#1a0000)",num:"4",goal:"Transferência para partida.",
+   ex:[{n:"Aquecimento livre",c:"MÃO NA BOLA",i:"🎾",t:120,s:"ritmo próprio"},{n:"Bola defensiva",c:"ARCO",i:"🛡️",t:90,s:"20 bolas"},{n:"Bola neutra",c:"PESADA",i:"⚖️",t:90,s:"20 bolas"},{n:"Bola agressiva",c:"ATRAVESSA",i:"⚡",t:90,s:"20 bolas"},{n:"Jogo livre",c:"VOCÊ DECIDE",i:"🏆",t:180,s:"partida"}],
+   html:`<div class="ec"><div class="eh"><div class="en" style="background:rgba(255,68,68,.15);color:#FF4444;font-size:18px">🎯</div><div><div class="et">Dicionário Final</div><div class="esb">Apenas estes cues em partida</div></div></div><div class="er"><div class="erow"><div class="ed" style="background:#40C4FF"></div><div class="etx">Defensiva → <b style="color:#40C4FF">ARCO</b></div></div><div class="erow"><div class="ed" style="background:#FFD600"></div><div class="etx">Neutra → <b style="color:#FFD600">PESADA</b></div></div><div class="erow"><div class="ed" style="background:#FF4444"></div><div class="etx">Agressiva → <b style="color:#FF4444">ATRAVESSA</b></div></div><div class="erow"><div class="ed" style="background:#00C853"></div><div class="etx">Tudo desmorona → <b style="color:#00C853">MÃO NA BOLA</b></div></div></div></div><div class="prb"><div class="prl">🏆 Sinais de progresso</div><div class="prr"><div class="prs">1</div><div class="prt">Menos bolas estouradas</div></div><div class="prr"><div class="prs">2</div><div class="prt">Mais sweet spot — contato limpo</div></div><div class="prr"><div class="prs">3</div><div class="prt">Mais tempo na bola</div></div><div class="prr"><div class="prs">4</div><div class="prt">Você pensa em trajetória, não em mecânica</div></div></div>`},
+  {label:"Em Casa",weeks:"Todo dia • 5 min",bg:"linear-gradient(135deg,#1a1025,#0a0814)",num:"🏠",goal:"Sem raquete. O cérebro consolida aqui.",
+   ex:[{n:"Braço Morto",c:"CORPO GIRA — BRAÇO SEGUE",i:"💪",t:60,s:"sem raquete"},{n:"Perna Externa",c:"CARREGA → EMPURRA → GIRA",i:"🦵",t:60,s:"sem raquete"},{n:"Shadow Swing",c:"MÃO NA BOLA",i:"🎾",t:120,s:"ritmo livre"},{n:"Visualização",c:"ARCO / PESADA / ATRAVESSA",i:"🧠",t:60,s:"olhos fechados"}],
+   html:`<div class="hc"><div class="hl">🏠 Rotina — 5 min</div><div class="hex"><div class="ht">1 min</div><div><div class="hti">Braço Morto</div><div class="hd">Gire o corpo. Sinta o braço sendo carregado passivamente.</div></div></div><div class="hex"><div class="ht">1 min</div><div><div class="hti">Perna Externa</div><div class="hd">Carrega. Empurra. Gira. De baixo para cima.</div></div></div><div class="hex"><div class="ht">2 min</div><div><div class="hti">Shadow Swing</div><div class="hd">Apenas: "mão na bola". Deixe o movimento acontecer.</div></div></div><div class="hex"><div class="ht">1 min</div><div><div class="hti">Visualização</div><div class="hd">Arco alto → bola pesada → atravessando. Só trajetória.</div></div></div></div>`},
+  {label:"No Jogo",weeks:"Durante a partida",bg:"linear-gradient(135deg,#003333,#001a1a)",num:"⚡",goal:"Cues rápidos. Toque para flashar.",
+   ex:null,
+   html:`<div class="rp"><div class="slb">Toque no cue que você precisa agora</div><div class="rg"><button class="rb" style="background:rgba(64,196,255,.12)" onclick="flashCue('ARCO','#40C4FF')"><span style="font-size:22px">🌈</span><span class="rw" style="color:#40C4FF">ARCO</span><div class="rd" style="color:#40C4FF">Bola defensiva</div></button><button class="rb" style="background:rgba(255,214,0,.12)" onclick="flashCue('PESADA','#FFD600')"><span style="font-size:22px">💣</span><span class="rw" style="color:#FFD600">PESADA</span><div class="rd" style="color:#FFD600">Bola neutra</div></button><button class="rb" style="background:rgba(255,68,68,.12)" onclick="flashCue('ATRAVESSA','#FF4444')"><span style="font-size:22px">⚡</span><span class="rw" style="color:#FF4444">ATRAVESSA</span><div class="rd" style="color:#FF4444">Bola agressiva</div></button><button class="rb" style="background:rgba(0,200,83,.12)" onclick="flashCue('MÃO NA BOLA','#00C853')"><span style="font-size:22px">🎯</span><span class="rw" style="color:#00C853">MÃO NA BOLA</span><div class="rd" style="color:#00C853">Reset total</div></button></div></div><div class="ej"><div class="ejl">📋 Regras de jogo</div><div class="ejr"><div class="ejs">Ao errar</div><div class="ejc">NÃO ANALISE</div></div><div class="ejr"><div class="ejs">Ao correr</div><div class="ejc">CHEGA PRIMEIRO</div></div><div class="ejr"><div class="ejs">Série de erros</div><div class="ejc">RESPIRA + MÃO NA BOLA</div></div><div class="ejr"><div class="ejs">Ponto decisivo</div><div class="ejc">MARGEM + ARCO</div></div></div>`},
+];
+
+const MENTAL_TIPS=[
+  {icon:"🎯",title:"Rotina entre pontos",text:"Crie uma rotina de 10-15s: virar de costas, olhar para a raquete, respirar fundo. Federer usa isso."},
+  {icon:"🧠",title:"Processo, não resultado",text:"Quando errar seguido, diga: 'bola, bounce, hit' — anula o diálogo interno negativo."},
+  {icon:"💪",title:"Reset físico",text:"Errou feio? Balance os ombros, bata o pé no chão, respire. Interrompe o ciclo de tensão."},
+  {icon:"📏",title:"Reduza o alvo",text:"Mire 1m acima da rede e 1m dentro da linha. Mais margem = menos erros = confiança voltando."},
+  {icon:"🎭",title:"Aja como o melhor você",text:"Como você jogaria no seu melhor momento? Adote essa postura corporal agora."},
+];
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+function init(){buildShots();buildWarm();buildTreino();buildReset();}
+
+// TABS
+function goTab(id,btn){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ═══════════════════════════════════════
+// GOLPES
+// ═══════════════════════════════════════
+function buildShots(){
+  document.getElementById('shots-list').innerHTML=SHOTS.map((s,i)=>`
+    <div class="sc">
+      <div class="sh2" onclick="toggleShot(${i})">
+        <div class="si" style="background:${s.color}22">${s.icon}</div>
+        <div style="flex:1"><div class="sn" style="color:${s.color}">${s.name}</div><div class="stg">${s.tag}</div></div>
+        <svg class="cv" id="cv${i}" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="bd" id="bd${i}">
+        <div class="bdc">
+          <div class="vw"><img src="https://img.youtube.com/vi/${s.vid}/hqdefault.jpg" alt="${s.name}" loading="lazy">
+            <a class="vp" href="https://www.youtube.com/watch?v=${s.vid}" target="_blank"><div class="vc"><svg width="20" height="20" viewBox="0 0 24 24" fill="#222"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></a>
+            <div class="vl">▶ ${s.vlbl}</div></div>
+          <div class="steps">${s.steps.map((st,n)=>`<div class="step"><div class="snum" style="color:${s.color};border:1.5px solid ${s.color}40">${n+1}</div><div class="stxt"><span class="sk">${st.k}:</span> ${st.t}</div></div>`).join('')}</div>
+          <div class="tip">${s.tip}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+let openShot=null;
+function toggleShot(i){
+  if(openShot!==null){document.getElementById('bd'+openShot).classList.remove('op');document.getElementById('cv'+openShot).classList.remove('op');}
+  if(openShot===i){openShot=null;return;}
+  document.getElementById('bd'+i).classList.add('op');document.getElementById('cv'+i).classList.add('op');openShot=i;
+}
+
+// ═══════════════════════════════════════
+// AQUECIMENTO
+// ═══════════════════════════════════════
+let wIdx=0,wSec=0,wRun=false,wTmr=null;
+function buildWarm(){
+  document.getElementById('warm-list').innerHTML=WARM_EX.map((e,i)=>`
+    <div class="wi" id="wi${i}"><div class="wii">${e.icon}</div>
+      <div style="flex:1"><div class="win">${e.name}</div><div class="wit">${e.badge} de duração</div></div>
+      <div class="wb">${e.badge.toUpperCase()}</div></div>`).join('');
+}
+function wStart(){
+  if(wRun){clearInterval(wTmr);wRun=false;document.getElementById('wbtn').textContent='▶ Continuar';return;}
+  wRun=true;document.getElementById('wbtn').textContent='⏸ Pausar';document.getElementById('wrst').style.display='';
+  if(wSec===0)wSec=WARM_EX[wIdx].time;
+  wTmr=setInterval(wTick,1000);wUpd();
+}
+function wTick(){
+  wSec--;
+  if(wSec<=0){
+    wIdx++;
+    if(wIdx>=WARM_EX.length){clearInterval(wTmr);wRun=false;document.getElementById('wdisp').textContent='✓';
+      document.getElementById('wex').textContent='Aquecimento concluído! 🎾';document.getElementById('wnxt').textContent='Bom jogo!';
+      document.getElementById('wlbl').textContent='CONCLUÍDO';document.getElementById('wbtn').style.display='none';wProgUpd();return;}
+    wSec=WARM_EX[wIdx].time;wProgUpd();
+  }
+  wUpd();
+}
+function wUpd(){
+  const m=String(Math.floor(wSec/60)).padStart(2,'0'),s=String(wSec%60).padStart(2,'0');
+  document.getElementById('wdisp').textContent=`${m}:${s}`;document.getElementById('wlbl').textContent='EXERCÍCIO ATUAL';
+  document.getElementById('wex').textContent=WARM_EX[wIdx].name+' '+WARM_EX[wIdx].icon;
+  const nx=WARM_EX[wIdx+1];document.getElementById('wnxt').textContent=nx?'A seguir: '+nx.name:'Último exercício!';
+  document.querySelectorAll('.wi').forEach((el,i)=>{el.classList.remove('cur','dn');if(i<wIdx)el.classList.add('dn');if(i===wIdx)el.classList.add('cur');});
+}
+function wProgUpd(){document.getElementById('wprog').style.width=(wIdx/WARM_EX.length*100)+'%';}
+function wReset(){
+  clearInterval(wTmr);wRun=false;wIdx=0;wSec=0;
+  document.getElementById('wdisp').textContent='00:00';document.getElementById('wlbl').textContent='PRÓXIMO EXERCÍCIO';
+  document.getElementById('wex').textContent='Pronto para começar?';document.getElementById('wnxt').textContent='';
+  document.getElementById('wbtn').textContent='▶ Iniciar';document.getElementById('wbtn').style.display='';
+  document.getElementById('wrst').style.display='none';document.getElementById('wprog').style.width='0%';
+  document.querySelectorAll('.wi').forEach(el=>el.classList.remove('cur','dn'));
+}
+
+// ═══════════════════════════════════════
+// TREINO
+// ═══════════════════════════════════════
+let curP=0;
+function buildTreino(){
+  document.getElementById('phase-sel').innerHTML=PHASES.map((p,i)=>`<button class="pp${i===0?' on':''}" onclick="setPhase(${i},this)">${p.label}</button>`).join('');
+  renderPhase(0);
+}
+function setPhase(i,btn){
+  curP=i;document.querySelectorAll('.pp').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');btn.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});renderPhase(i);
+}
+function renderPhase(i){
+  const p=PHASES[i];
+  const startHtml=p.ex?`<div style="margin:0 16px 4px"><button class="ss-btn" onclick="timerOpen(${i})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>INICIAR SESSÃO — ${p.label}<span style="font-size:11px;opacity:.7;font-weight:400">${p.ex.length} exercícios</span></button></div><div class="ss-hint">⌚ Ativa notificações para o Apple Watch</div>`:'';
+  document.getElementById('phase-start').innerHTML=startHtml;
+  document.getElementById('phase-content').innerHTML=`
+    <div class="ph" style="background:${p.bg}">
+      <div class="pw">${p.weeks}</div>
+      <div class="pt2">${p.label.toUpperCase()}</div>
+      <div class="pg">${p.goal}</div>
+      <div class="pn">${p.num}</div>
+    </div>${p.html}<div style="height:8px"></div>`;
+}
+
+// ═══════════════════════════════════════
+// RESET MENTAL
+// ═══════════════════════════════════════
+function buildReset(){
+  document.getElementById('mood-grid').innerHTML=[{e:"😤",n:"Frustrado"},{e:"😰",n:"Ansioso"},{e:"😴",n:"Sem energia"},{e:"😵",n:"Sem foco"}]
+    .map((m,i)=>`<div class="mb" onclick="selMood(${i},this)"><div class="me">${m.e}</div><div class="mn">${m.n}</div></div>`).join('');
+  document.getElementById('tips-list').innerHTML=MENTAL_TIPS.map(t=>`
+    <div class="tipc"><div class="tic">${t.icon}</div><div><div class="tit">${t.title}</div><div class="tid">${t.text}</div></div></div>`).join('');
+}
+function selMood(i,btn){document.querySelectorAll('.mb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+
+// BREATHING
+let brOn=false,brRef=false,brTck=null;
+function brToggle(){
+  if(brOn){brRef=false;clearInterval(brTck);brOn=false;document.getElementById('brbtn').textContent='Iniciar respiração';
+    document.getElementById('brins').textContent='Toque para iniciar';document.getElementById('brcnt').textContent='—';
+    document.getElementById('brc').className='brc2';return;}
+  brRef=true;brOn=true;document.getElementById('brbtn').textContent='Parar';brPhase('inhale');
+}
+function brPhase(ph){
+  if(!brRef)return;
+  const c=document.getElementById('brc'),ins=document.getElementById('brins'),cnt=document.getElementById('brcnt');
+  c.className='brc2 '+(ph==='inhale'?'inh':'exh');
+  if(ph==='inhale'){ins.textContent='Inspire pelo nariz...';let n=4;cnt.textContent=n;
+    brTck=setInterval(()=>{n--;if(n>0)cnt.textContent=n;else{clearInterval(brTck);if(brRef)brPhase('exhale');}},1000);}
+  else{ins.textContent='Expire pela boca...';let n=6;cnt.textContent=n;
+    brTck=setInterval(()=>{n--;if(n>0)cnt.textContent=n;else{clearInterval(brTck);if(brRef)brPhase('inhale');}},1000);}
+}
+
+// FLASH CUE
+let flashTmr=null;
+function flashCue(txt,color){
+  const el=document.getElementById('fo'),tx=document.getElementById('ft');
+  tx.textContent=txt;tx.style.color=color;tx.style.textShadow=`0 0 60px ${color}`;
+  el.classList.add('show');clearTimeout(flashTmr);flashTmr=setTimeout(()=>el.classList.remove('show'),1300);
+}
+
+// ═══════════════════════════════════════
+// TIMER OVERLAY
+// ═══════════════════════════════════════
+let TI={exList:[],idx:0,sec:null,state:'ready',cdSec:null,doneNm:'',tmr:null,cdTmr:null,idxRef:0};
+
+function beep(f,d,v){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();const g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f||880;g.gain.setValueAtTime(v||.5,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(d||.18));o.start();o.stop(ctx.currentTime+(d||.18));}catch(e){}}
+function beepDone(){beep(660,.15,.5);setTimeout(()=>beep(880,.25,.5),180);}
+function beepTick(){beep(440,.08,.25);}
+function beepStart(){beep(880,.12,.5);setTimeout(()=>beep(1100,.2,.5),130);}
+
+function timerOpen(phaseIdx){
+  const p=PHASES[phaseIdx];if(!p.ex)return;
+  TI={exList:p.ex,idx:0,sec:null,state:'ready',cdSec:null,doneNm:'',tmr:null,cdTmr:null,idxRef:0};
+  document.getElementById('tvtitle').textContent=p.label.toUpperCase();
+  document.getElementById('tov').classList.add('show');
+  timerRender();
+  if('Notification'in window&&Notification.permission!=='denied')
+    Notification.requestPermission();
+  if('wakeLock'in navigator)navigator.wakeLock.request('screen').catch(()=>{});
+}
+function timerClose(){
+  clearInterval(TI.tmr);clearInterval(TI.cdTmr);
+  document.getElementById('tov').classList.remove('show');
+}
+function timerRestart(){
+  clearInterval(TI.tmr);clearInterval(TI.cdTmr);
+  TI.idx=0;TI.idxRef=0;TI.sec=null;TI.state='ready';TI.cdSec=null;TI.doneNm='';
+  timerRender();
+}
+
+function timerRender(){
+  const ex=TI.exList[TI.idx],nxt=TI.exList[TI.idx+1],tot=TI.exList.length;
+  document.getElementById('tvsub').textContent=`${TI.idx+1} de ${tot}`;
+  // dots
+  document.getElementById('tvdots').innerHTML=TI.exList.map((_,i)=>`<div class="tvdot" style="background:${i<TI.idx?'#00C853':i===TI.idx?'rgba(0,200,83,.5)':'#1e1e1e'}"></div>`).join('');
+  const body=document.getElementById('tvbody');
+
+  if(TI.state==='finished'){
+    body.innerHTML=`<div class="tvfin"><div style="font-size:72px;margin-bottom:16px">🏆</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px;color:#00C853">TREINO CONCLUÍDO</div>
+      <div style="font-size:14px;color:#888;margin-top:8px;line-height:1.6">Todos os exercícios completados.<br>Ótimo trabalho!</div>
+      <button onclick="timerClose()" style="margin-top:32px;background:#00C853;color:#000;border:none;border-radius:50px;padding:14px 40px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer">Fechar</button></div>`;
+    return;
+  }
+
+  if(TI.state==='done'){
+    const cd=TI.cdSec!==null?TI.cdSec:10;
+    const dash=2*Math.PI*68,off=dash*(1-cd/10);
+    body.innerHTML=`<div class="tvdone">
+      <div class="tvdc">✅</div>
+      <div class="tvdt">CONCLUÍDO</div>
+      <div class="tvdn">${TI.doneNm}</div>
+      <div class="cdrw"><svg width="160" height="160"><circle cx="80" cy="80" r="68" fill="none" stroke="#1a1a1a" stroke-width="7"/>
+        <circle cx="80" cy="80" r="68" fill="none" stroke="#FFD600" stroke-width="7" stroke-linecap="round"
+          stroke-dasharray="${dash}" stroke-dashoffset="${off}" style="transform:rotate(-90deg);transform-origin:80px 80px;transition:stroke-dashoffset .9s linear"/></svg>
+        <div class="cdnum"><div class="cdbig" id="cdbig">${cd}</div><div class="cdsub">seg</div></div></div>
+      ${nxt?`<div class="nxc"><div class="nxcl">Começando a seguir</div>
+        <div class="nxcr"><div class="nxci">${nxt.i}</div><div><div class="nxcn">${nxt.n}</div><div class="nxcs">${nxt.s} · ${nxt.t}s</div></div></div>
+        <div class="nxcue"><span style="font-size:15px">🧠</span><div><div class="nxcuel">Cue</div><div class="nxcuet">${nxt.c}</div></div></div></div>`:''}
+      <button class="skbtn" onclick="timerSkip()">Pular contagem → START agora</button>
+    </div>`;
+    return;
+  }
+
+  // ready / running / paused
+  const sec=TI.sec!==null?TI.sec:ex.t;
+  const m=String(Math.floor(sec/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');
+  const rc=TI.sec===null?'#333':TI.sec>ex.t*.5?'#00C853':TI.sec>ex.t*.2?'#FFD600':'#FF4444';
+  const dash2=2*Math.PI*78,off2=dash2*(TI.sec!==null?TI.sec/ex.t:1);
+  body.innerHTML=`
+    <div class="tvexi"><div class="tvexic">${ex.i}</div><div><div class="tvexn">${ex.n}</div><div class="tvexs">${ex.s}</div></div></div>
+    <div class="rw2"><svg width="180" height="180"><circle cx="90" cy="90" r="78" fill="none" stroke="#1a1a1a" stroke-width="8"/>
+      <circle cx="90" cy="90" r="78" fill="none" stroke="${rc}" stroke-width="8" stroke-linecap="round"
+        stroke-dasharray="${dash2}" stroke-dashoffset="${off2}" style="transform:rotate(-90deg);transform-origin:90px 90px;transition:stroke-dashoffset .9s linear,stroke .5s"/></svg>
+      <div class="rt"><div class="rtm" id="rtm" style="color:${TI.state==='ready'?'#444':rc}">${m}:${s}</div>
+        <div class="rts">${TI.state==='ready'?'pronto':TI.state==='paused'?'pausado':''}</div></div></div>
+    <div class="tvcue"><div class="tvcuel">Cue</div><div class="tvcuet">${ex.c}</div></div>
+    <div class="tvctl">
+      ${TI.state==='ready'?`<button class="tvstart" onclick="timerStartEx()">▶ START</button>`:
+        `<button class="${TI.state==='running'?'tvpause':'tvresume'}" onclick="timerPauseResume()">${TI.state==='running'?'⏸ Pausar':'▶ Continuar'}</button>
+         <button class="tvrst" onclick="timerResetCur()">↺</button>`}
+    </div>
+    ${nxt?`<div class="tvnxt"><div class="tvnl">A seguir</div><div class="tvnn">${nxt.i} ${nxt.n}</div><div class="tvnt">${nxt.t}s</div></div>`:''}`;
+}
+
+function timerStartEx(){
+  const ex=TI.exList[TI.idx];
+  TI.sec=ex.t;TI.state='running';beepStart();
+  let rem=ex.t;
+  clearInterval(TI.tmr);
+  TI.tmr=setInterval(()=>{
+    rem--;TI.sec=rem;
+    // update just the time display for perf
+    const el=document.getElementById('rtm');
+    const m=String(Math.floor(rem/60)).padStart(2,'0'),s=String(rem%60).padStart(2,'0');
+    const rc=rem>ex.t*.5?'#00C853':rem>ex.t*.2?'#FFD600':'#FF4444';
+    if(el){el.textContent=`${m}:${s}`;el.style.color=rc;}
+    // update ring
+    const dash=2*Math.PI*78,off=dash*(rem/ex.t);
+    const rings=document.querySelectorAll('#tov .rw2 circle:nth-child(2)');
+    rings.forEach(r=>{r.setAttribute('stroke-dashoffset',off);r.setAttribute('stroke',rc);});
+    if(rem<=0){
+      clearInterval(TI.tmr);beepDone();
+      const isLast=TI.idx+1>=TI.exList.length;
+      if(isLast){TI.state='finished';timerRender();timerNotify('🏆 Treino concluído!','Todos os exercícios completados!');}
+      else{TI.doneNm=ex.n;TI.state='done';timerRender();
+        timerNotify('✅ '+ex.n+' concluído!','A seguir: '+TI.exList[TI.idx+1].n+' — começando em 10s');
+        timerStartCd();}
+    }
+  },1000);
+}
+
+function timerPauseResume(){
+  if(TI.state==='running'){clearInterval(TI.tmr);TI.state='paused';timerRender();}
+  else if(TI.state==='paused'){
+    const ex=TI.exList[TI.idx];let rem=TI.sec;
+    TI.state='running';timerRender();
+    clearInterval(TI.tmr);
+    TI.tmr=setInterval(()=>{
+      rem--;TI.sec=rem;
+      const el=document.getElementById('rtm');
+      const m=String(Math.floor(rem/60)).padStart(2,'0'),s=String(rem%60).padStart(2,'0');
+      const rc=rem>ex.t*.5?'#00C853':rem>ex.t*.2?'#FFD600':'#FF4444';
+      if(el){el.textContent=`${m}:${s}`;el.style.color=rc;}
+      const dash=2*Math.PI*78,off=dash*(rem/ex.t);
+      document.querySelectorAll('#tov .rw2 circle:nth-child(2)').forEach(r=>{r.setAttribute('stroke-dashoffset',off);r.setAttribute('stroke',rc);});
+      if(rem<=0){clearInterval(TI.tmr);beepDone();
+        if(TI.idx+1>=TI.exList.length){TI.state='finished';timerRender();}
+        else{TI.doneNm=ex.n;TI.state='done';timerRender();timerNotify('✅ '+ex.n+' concluído!','A seguir: '+TI.exList[TI.idx+1].n);timerStartCd();}}
+    },1000);
+  }
+}
+
+function timerResetCur(){clearInterval(TI.tmr);TI.sec=null;TI.state='ready';timerRender();}
+
+function timerStartCd(){
+  let cd=10;TI.cdSec=cd;
+  clearInterval(TI.cdTmr);
+  TI.cdTmr=setInterval(()=>{
+    cd--;TI.cdSec=cd;beepTick();
+    const el=document.getElementById('cdbig');if(el)el.textContent=cd;
+    const dash=2*Math.PI*68,off=dash*(1-cd/10);
+    document.querySelectorAll('#tov .cdrw circle:nth-child(2)').forEach(r=>r.setAttribute('stroke-dashoffset',off));
+    if(cd<=0){clearInterval(TI.cdTmr);TI.cdSec=null;TI.idx++;TI.sec=null;TI.state='ready';timerRender();
+      setTimeout(timerStartEx,350);}
+  },1000);
+}
+
+function timerSkip(){
+  clearInterval(TI.cdTmr);TI.cdSec=null;TI.idx++;TI.sec=null;TI.state='ready';timerRender();
+  setTimeout(timerStartEx,350);
+}
+
+function timerNotify(title,body){
+  if('Notification'in window&&Notification.permission==='granted'){
+    try{new Notification(title,{body,tag:'tennis-timer',renotify:true});}catch(e){}
+  }
+}
+
+init();
+</script>
+</body>
+</html>
